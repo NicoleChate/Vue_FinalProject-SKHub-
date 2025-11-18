@@ -2,16 +2,30 @@
   <div>
     <h2>Events ({{ totalEvents }})</h2>
     <p v-if="events.length === 0">No events yet. Add one!</p>
-    <router-link to="/events/add" class="btn btn-primary mb-3"> + Add Event</router-link>
+
+    <!-- Add Event Button -->
+    <router-link to="/events/add" class="btn btn-primary mb-3">
+      + Add Event
+    </router-link>
 
     <div class="row">
-      <div class="col-md-4 mb-3" v-for="(event, index) in events" :key="event.id">
-        <EventCard 
-          :event="event"
-          @edit="editEvent(index)"
-          @delete="deleteEvent(index)"
-          @details="viewDetails(index)"
-        />
+      <div
+        class="col-md-4 mb-3"
+        v-for="(event, index) in events"
+        :key="event.id"
+      >
+        <!-- Card with hover & click effects -->
+        <div
+          class="card h-100 event-card"
+          @click="viewDetails(index)"
+        >
+          <EventCard
+            :event="event"
+            @edit="editEvent(index)"
+            @delete="deleteEvent(index)"
+            @details="viewDetails(index)"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -43,3 +57,22 @@ const viewDetails = (index) => router.push("/events/" + index);
 
 const totalEvents = computed(() => events.value.length);
 </script>
+
+<style scoped>
+
+.event-card {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+.event-card button {
+  cursor: pointer;
+}
+</style>

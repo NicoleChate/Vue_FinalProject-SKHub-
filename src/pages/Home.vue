@@ -1,7 +1,7 @@
 <template>
   <div class="mt-5">
-    <h1 class="text-center">Welcome to SKConnect</h1>
-    <p class="lead text-center mb-4">Manage SK events and registrations easily.</p>
+    <h1 class="text-center">Welcome to SK-Abucayan Hub</h1>
+    <p class="lead text-center mb-4">Manage SK events and registrations easily. Stay updated with all our upcoming youth activities.</p>
 
     <!-- Dashboard cards -->
     <div class="row justify-content-center mb-4">

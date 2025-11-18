@@ -4,7 +4,7 @@
     <p>{{ event.description }}</p>
     <p v-if="event.image"><img :src="event.image" class="img-thumbnail mb-2" style="max-width:300px;"></p>
     <p class="text-muted">Date: {{ event.date }} | Time: {{ event.time }}</p>
-    <router-link to="/events" class="btn btn-secondary">Back to Events</router-link>
+    <router-link to="/events" class="btn btn-success">Back to Events</router-link>
   </div>
 </template>
 

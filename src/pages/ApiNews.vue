@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h2>Latest Youth News</h2>
+    <h2>Latest Youth Announcements</h2>
     <p v-if="news.length === 0">Loading...</p>
     <ul class="list-group mt-3">
       <li v-for="item in news" :key="item.id" class="list-group-item">
